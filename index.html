@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carson Masterson — Hello World</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F4F0E8;
+      --ink: #1A1A1A;
+      --accent: #C84B2F;
+      --muted: #8A8478;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: clamp(2rem, 8vw, 7rem);
+      transition: background 0.6s ease, color 0.6s ease;
+    }
+
+    body.inverted {
+      --bg: #1A1A1A;
+      --ink: #F4F0E8;
+      --muted: #6B6660;
+    }
+
+    .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.1s forwards;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 10vw, 9rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      max-width: 14ch;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.25s forwards;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .sub {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 42ch;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.45s forwards;
+    }
+
+    .btn {
+      margin-top: 3rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.75rem;
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.6s forwards;
+    }
+
+    .btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn .arrow {
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    .footer {
+      position: fixed;
+      bottom: 2rem;
+      right: clamp(2rem, 8vw, 7rem);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeIn 1s ease 1s forwards;
+    }
+
+    .step-counter {
+      position: fixed;
+      top: 2rem;
+      right: clamp(2rem, 8vw, 7rem);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeIn 1s ease 1s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <span class="label">Brooklyn, NY — 2026</span>
+
+  <h1>Hello, <em>World.</em></h1>
+
+  <p class="sub">
+    Pipeline complete. Idea → Design → Code → Deploy.<br/>
+    This is where infrastructure becomes narrative.
+  </p>
+
+  <button class="btn" onclick="document.body.classList.toggle('inverted')">
+    Flip the switch <span class="arrow">→</span>
+  </button>
+
+  <div class="step-counter">Step 5 of 5 — Deployed</div>
+  <div class="footer">carsonmasterson.com</div>
+
+</body>
+</html>
