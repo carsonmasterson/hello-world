@@ -1,154 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Carson Masterson — Hello World</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <title>Carson Masterson</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #F4F0E8;
+      --cream: #F4F0E8;
       --ink: #1A1A1A;
-      --accent: #C84B2F;
+      --accent: #0D8C6A;
       --muted: #8A8478;
+      --phthalo: #123524;
+      --grid-line: rgba(255,255,255,0.07);
+      --green-accent: #0D8C6A;
     }
-
+    html, body { height: 100%; overflow: hidden; }
     body {
-      background: var(--bg);
+      background: var(--cream);
       color: var(--ink);
       font-family: 'DM Mono', monospace;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
+      transition: background 0.9s cubic-bezier(0.76, 0, 0.24, 1), color 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+      position: relative;
+    }
+    .grid-overlay {
+      position: fixed; inset: 0; pointer-events: none; opacity: 0;
+      transition: opacity 1s ease;
+      background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px; z-index: 0;
+    }
+    .mode-label {
+      position: fixed; top: 2rem; left: clamp(2rem, 8vw, 7rem);
+      font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--muted); transition: color 0.7s ease; z-index: 10;
+      opacity: 0; animation: fadeIn 0.8s ease 0.8s forwards;
+    }
+    .mode-label .state { color: var(--accent); transition: color 0.7s ease; }
+    main {
+      position: relative; z-index: 2; height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
       padding: clamp(2rem, 8vw, 7rem);
-      transition: background 0.6s ease, color 0.6s ease;
     }
-
-    body.inverted {
-      --bg: #1A1A1A;
-      --ink: #F4F0E8;
-      --muted: #6B6660;
+    .eyebrow {
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards;
+      transition: color 0.7s ease;
     }
-
-    .label {
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.1s forwards;
-    }
-
     h1 {
       font-family: 'DM Serif Display', serif;
-      font-size: clamp(3rem, 10vw, 9rem);
-      line-height: 1;
-      letter-spacing: -0.02em;
-      max-width: 14ch;
-      opacity: 0;
-      animation: fadeUp 0.7s ease 0.25s forwards;
+      font-size: clamp(3.5rem, 10vw, 9rem);
+      line-height: 1; letter-spacing: -0.02em;
+      opacity: 0; animation: fadeUp 0.7s ease 0.35s forwards;
+      transition: color 0.7s ease;
     }
-
-    h1 em {
-      font-style: italic;
-      color: var(--accent);
+    h1 em { font-style: italic; color: var(--accent); transition: color 0.7s ease; }
+    .desc-container {
+      position: relative;
+      margin-top: 1.75rem;
+      min-height: 5rem;
+      max-width: 44ch;
     }
-
-    .sub {
-      margin-top: 2rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-      max-width: 42ch;
-      line-height: 1.7;
-      opacity: 0;
-      animation: fadeUp 0.7s ease 0.45s forwards;
+    .desc, .desc-back {
+      font-size: 0.82rem; line-height: 1.75; max-width: 44ch;
+      transition: opacity 0.5s ease;
     }
-
+    .desc {
+      opacity: 0; animation: fadeUp 0.7s ease 0.5s forwards;
+    }
+    .desc-back {
+      position: absolute; top: 0; left: 0;
+      opacity: 0; pointer-events: none;
+      color: rgba(244,240,232,0.6);
+    }
+    .btn-wrap {
+      margin-top: 2.75rem; opacity: 0; animation: fadeUp 0.7s ease 0.65s forwards;
+    }
     .btn {
-      margin-top: 3rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.85rem 1.75rem;
-      border: 1.5px solid var(--ink);
-      background: transparent;
-      color: var(--ink);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.25s, color 0.25s, border-color 0.25s;
-      opacity: 0;
-      animation: fadeUp 0.7s ease 0.6s forwards;
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 0.9rem 1.8rem; border: 1.5px solid var(--ink);
+      background: transparent; color: var(--ink);
+      font-family: 'DM Mono', monospace; font-size: 0.72rem;
+      letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+      transition: color 0.25s ease, border-color 0.7s ease;
+      position: relative; overflow: hidden;
     }
-
-    .btn:hover {
-      background: var(--ink);
-      color: var(--bg);
+    .btn::after {
+      content: ''; position: absolute; inset: 0; background: var(--ink);
+      transform: translateX(-101%); transition: transform 0.3s cubic-bezier(0.76, 0, 0.24, 1); z-index: -1;
     }
-
-    .btn .arrow {
-      display: inline-block;
-      transition: transform 0.2s;
-    }
-
+    .btn:hover::after { transform: translateX(0); }
+    .btn:hover { color: var(--cream); }
+    .btn .arrow { display: inline-block; transition: transform 0.2s; }
     .btn:hover .arrow { transform: translateX(4px); }
-
+    .system-nodes { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease 0.3s; z-index: 1; }
+    .node-pip {
+      position: absolute; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12); padding: 0.55rem 0.85rem;
+      font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); white-space: nowrap;
+    }
+    .node-pip .pip-label { color: rgba(255,255,255,0.65); display: block; font-size: 0.63rem; margin-bottom: 0.15rem; }
+    .pip-1 { top: 15%; right: 8%; }
+    .pip-2 { top: 30%; right: 20%; }
+    .pip-3 { top: 47%; right: 5%; }
+    .pip-4 { top: 63%; right: 24%; }
+    .pip-5 { bottom: 20%; right: 9%; }
+    .pip-6 { top: 20%; right: 40%; }
+    .sys-svg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.8s ease 0.5s; z-index: 1; }
     .footer {
-      position: fixed;
-      bottom: 2rem;
-      right: clamp(2rem, 8vw, 7rem);
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      opacity: 0;
-      animation: fadeIn 1s ease 1s forwards;
+      position: fixed; bottom: 2rem; right: clamp(2rem, 8vw, 7rem);
+      font-size: 0.6rem; letter-spacing: 0.1em; color: var(--muted);
+      transition: color 0.7s ease; z-index: 10;
+      opacity: 0; animation: fadeIn 1s ease 1s forwards;
     }
 
-    .step-counter {
-      position: fixed;
-      top: 2rem;
-      right: clamp(2rem, 8vw, 7rem);
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      opacity: 0;
-      animation: fadeIn 1s ease 1s forwards;
-    }
+    /* BACKEND STATE */
+    body.backend { background: var(--phthalo); color: var(--cream); }
+    body.backend .grid-overlay { opacity: 1; }
+    body.backend .system-nodes { opacity: 1; }
+    body.backend .sys-svg { opacity: 1; }
+    body.backend .eyebrow { color: rgba(255,255,255,0.35); }
+    body.backend h1 { color: var(--cream); }
+    body.backend h1 em { color: var(--green-accent); }
+    body.backend .desc { opacity: 0; pointer-events: none; animation: none; }
+    body.backend .desc-back { opacity: 1; pointer-events: auto; }
+    body.backend .btn { border-color: rgba(255,255,255,0.25); color: rgba(255,255,255,0.8); }
+    body.backend .btn::after { background: rgba(255,255,255,0.08); }
+    body.backend .btn:hover { color: var(--cream); }
+    body.backend .mode-label { color: rgba(255,255,255,0.25); }
+    body.backend .mode-label .state { color: var(--green-accent); }
+    body.backend .footer { color: rgba(255,255,255,0.15); }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; } to { opacity: 1; }
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   </style>
 </head>
 <body>
-
-  <span class="label">Brooklyn, NY — 2026</span>
-
-  <h1>Hello, <em>World.</em></h1>
-
-  <p class="sub">
-    Pipeline complete. Idea → Design → Code → Deploy.<br/>
-    This is where infrastructure becomes narrative.
-  </p>
-
-  <button class="btn" onclick="document.body.classList.toggle('inverted')">
-    Flip the switch <span class="arrow">→</span>
-  </button>
-
-  <div class="step-counter">Step 5 of 5 — Deployed</div>
+  <div class="grid-overlay"></div>
+  <div class="system-nodes">
+    <div class="node-pip pip-1"><span class="pip-label">GitHub</span>Version Control</div>
+    <div class="node-pip pip-2"><span class="pip-label">Vercel</span>Deploy / CI-CD</div>
+    <div class="node-pip pip-3"><span class="pip-label">Claude</span>Code Generation</div>
+    <div class="node-pip pip-4"><span class="pip-label">Figma AI</span>Design System</div>
+    <div class="node-pip pip-5"><span class="pip-label">Cursor</span>Local IDE</div>
+    <div class="node-pip pip-6"><span class="pip-label">DNS</span>Domain Routing</div>
+  </div>
+  <svg class="sys-svg" id="sysSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="mode-label">Mode — <span class="state" id="modeState">Front End</span></div>
+  <main>
+    <div class="eyebrow">Brooklyn, NY — 2026</div>
+    <h1>Hello, <em>World.</em></h1>
+    <div class="desc-container">
+      <p class="desc">
+        Pipeline complete. Idea → Design → Code → Deploy.<br/>
+        This is where infrastructure becomes narrative.
+      </p>
+      <p class="desc-back">
+        Brainstorm → Design → Code → Deploy.<br/>
+        Claude · Cursor · GitHub · Vercel · DNS.<br/>
+        The engine behind the artifact.
+      </p>
+    </div>
+    <div class="btn-wrap">
+      <button class="btn" id="toggleBtn" onclick="toggleMode()">
+        <span id="btnLabel">Reveal the Engine</span>
+        <span class="arrow">→</span>
+      </button>
+    </div>
+  </main>
   <div class="footer">carsonmasterson.com</div>
-
+  <script>
+    let backend = false;
+    function toggleMode() {
+      backend = !backend;
+      document.body.classList.toggle('backend', backend);
+      document.getElementById('modeState').textContent = backend ? 'Back End' : 'Front End';
+      document.getElementById('btnLabel').textContent = backend ? 'Surface the Story' : 'Reveal the Engine';
+      if (backend) setTimeout(drawConnectors, 400);
+    }
+    function drawConnectors() {
+      const svg = document.getElementById('sysSvg');
+      svg.innerHTML = '';
+      const pips = document.querySelectorAll('.node-pip');
+      const rects = Array.from(pips).map(p => p.getBoundingClientRect());
+      const pairs = [[0,1],[1,2],[2,3],[3,4],[1,5],[5,2]];
+      pairs.forEach(([a,b], i) => {
+        const ra = rects[a], rb = rects[b];
+        if (!ra || !rb) return;
+        const x1 = ra.left + ra.width/2, y1 = ra.top + ra.height/2;
+        const x2 = rb.left + rb.width/2, y2 = rb.top + rb.height/2;
+        const cx = (x1+x2)/2;
+        const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+        path.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
+        path.setAttribute('fill','none');
+        path.setAttribute('stroke', i===0 ? 'rgba(13,140,106,0.5)' : 'rgba(255,255,255,0.09)');
+        path.setAttribute('stroke-width', i===0 ? '1.5' : '1');
+        svg.appendChild(path);
+      });
+    }
+    window.addEventListener('resize', () => { if (backend) drawConnectors(); });
+  </script>
 </body>
 </html>
